@@ -1,7 +1,7 @@
 ![Project Studio: CLI Task Manager banner](banner.svg)
 
 <p align="center">
-  <a href="https://syedaaroojfatimarizvi.github.io/python-cli-task-manager/web-preview/"><img src="https://img.shields.io/badge/Open%20Web%20UI%20Preview-7761A8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Web UI Preview" height="44"></a>
+  <a href="https://htmlpreview.github.io/?https://github.com/syedaaroojfatimarizvi/python-cli-task-manager/blob/main/Daily%20Canvas_%20Task%20Manager%20Preview.html"><img src="https://img.shields.io/badge/Open%20Web%20UI%20Preview-7761A8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Web UI Preview" height="44"></a>
 </p>
 
 # Project Studio: CLI Task Manager
@@ -26,13 +26,12 @@ python-cli-task-manager/
 ├── task_summary_analyzer.py
 ├── README.md
 ├── banner.svg                (animated banner)
-├── assets/
-│   ├── program1-demo.svg     (animated demo of Program 1)
-│   ├── program2-demo.svg     (animated demo of Program 2)
-│   ├── test-results.svg      (animated test summary)
-│   └── preview-button.svg    (button shown under the banner)
-└── web-preview/
-    └── index.html            (optional Web UI preview, open in a browser)
+├── Daily Canvas_ Task Manager Preview.html   (optional Web UI preview, open in a browser)
+└── assets/
+    ├── program1-demo.svg     (animated demo of Program 1)
+    ├── program2-demo.svg     (animated demo of Program 2)
+    ├── test-results.svg      (animated test summary)
+    └── preview-button.svg    (button image)
 ```
 
 ### Animated overview
@@ -45,10 +44,10 @@ python-cli-task-manager/
 
 ### Web UI Preview (optional extra)
 
-`web-preview/index.html` is a visual **preview** of how the same task manager could look as a web app (the "Daily Canvas" dashboard). It is a design showcase only; the graded programs are still the two Python files above.
+`Daily Canvas_ Task Manager Preview.html` is a visual **preview** of how the same task manager could look as a web app (the "Daily Canvas" dashboard). It is a design showcase only; the graded programs are still the two Python files above.
 
-- **Open online:** click the **Open Web UI Preview** button at the top of this README (served by GitHub Pages: `https://syedaaroojfatimarizvi.github.io/python-cli-task-manager/web-preview/`).
-- **Open locally:** download the repository and double-click `web-preview/index.html` (no installation needed).
+- **Open online:** click the **Open Web UI Preview** button at the top of this README (opens the page rendered in the browser instead of showing the code).
+- **Open locally:** download the repository and double-click `Daily Canvas_ Task Manager Preview.html` (no installation needed).
 - **What it shows:** add, view, search, update status, delete, filter by category (Study, Work, Personal, Health) and a progress report, using sample data. Changes live only in the browser page.
 
 ## 2. Description of Both Programs
