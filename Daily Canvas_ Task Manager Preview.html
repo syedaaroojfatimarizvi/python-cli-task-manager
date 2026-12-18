@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Canvas: Task Manager Preview</title>
+<meta name="claude:search" content="Daily Canvas is a lavender, editorial-style task manager dashboard. Search, filter, add, edit, complete and delete tasks in Study, Work, Personal and Health, and open a progress report. A visual preview of a Python CLI task manager, similar to a magazine-style productivity app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#E9E2F8;--lilac:#DCD0F3;--pale:#F3EFFB;--violet:#7761A8;--bg:#FAF9FC;--grey:#ECEAF0;--ink:#292631;--card:#fff;--onv:#fff;--mute:#6b6678;
+--hd:'Space Grotesk','DM Sans',system-ui,sans-serif;--bd:'Manrope',Inter,system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--lav:#332d47;--lilac:#413a5c;--pale:#2b2639;--violet:#B7A5E6;--bg:#1d1a26;--grey:#3a3548;--ink:#EEEAF6;--card:#262232;--onv:#1d1a26;--mute:#a49fb4}}
+:root[data-theme="dark"]{color-scheme:dark;--lav:#332d47;--lilac:#413a5c;--pale:#2b2639;--violet:#B7A5E6;--bg:#1d1a26;--grey:#3a3548;--ink:#EEEAF6;--card:#262232;--onv:#1d1a26;--mute:#a49fb4}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bd);line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{padding:28px 20px;border-right:1px solid var(--grey);position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow:auto;display:flex;flex-direction:column;gap:6px;background:var(--pale)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--hd);font-weight:700;font-size:21px;margin-bottom:22px}
+.logo svg{width:38px;height:38px}
+aside h4{margin:18px 10px 4px;font-size:13px;color:var(--mute);font-weight:700}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;border-radius:14px;text-align:left;font-weight:500;transition:background .2s,transform .2s}
+.nav:hover{background:var(--lav);transform:translateX(3px)}
+.nav.on{background:var(--violet);color:var(--onv)}
+.nav b{margin-left:auto;font-size:12px;background:var(--lav);color:var(--ink);border-radius:99px;padding:1px 9px}
+.nav.on b{background:rgba(255,255,255,.25);color:inherit}
+.side-foot{margin-top:auto;display:grid;gap:8px}
+main{padding:36px clamp(18px,4vw,56px) 60px;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:99px;font-weight:700;background:var(--violet);color:var(--onv);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(119,97,168,.28)}
+.btn.ghost{background:var(--lav);color:var(--ink)}.btn.ghost:hover{box-shadow:none}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;background:var(--lav);border-radius:36px 36px 36px 120px;padding:clamp(24px,4vw,48px);overflow:hidden;position:relative}
+.hero small{font-weight:700;color:var(--violet)}
+.hero h1{font-family:var(--hd);font-size:clamp(40px,6.4vw,84px);line-height:.98;letter-spacing:-.03em;margin:10px 0 16px}
+.hero p{max-width:44ch;color:var(--mute);margin:0 0 22px}
+.hero svg.art{width:100%;height:auto;align-self:center}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.fl{animation:fl 5s ease-in-out infinite}.fl2{animation-delay:1.4s}.fl3{animation-delay:2.6s}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:16px;margin:24px 0}
+.stat{background:var(--card);border:1px solid var(--grey);border-radius:26px;padding:20px;transition:transform .25s,box-shadow .25s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(41,38,49,.08)}
+.stat .ib{width:42px;height:42px;border-radius:14px;background:var(--lav);display:grid;place-items:center;color:var(--violet)}
+.stat strong{display:block;font-family:var(--hd);font-size:46px;line-height:1;margin:16px 0 4px;letter-spacing:-.03em}
+.stat span{color:var(--mute);font-size:14px}
+.stat.rate{background:var(--violet);color:var(--onv);border-color:transparent}.stat.rate .ib{background:rgba(255,255,255,.22);color:inherit}.stat.rate span{color:inherit;opacity:.85}
+.panels{display:grid;grid-template-columns:1fr 1.5fr;gap:16px}
+.panel{background:var(--card);border:1px solid var(--grey);border-radius:30px;padding:24px}
+.panel h3{font-family:var(--hd);margin:0 0 14px;font-size:20px}
+.ringwrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring{width:150px;height:150px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14;stroke-linecap:round}
+.ring .tr{stroke:var(--lav)}.ring .pg{stroke:var(--violet);transition:stroke-dashoffset 1s ease}
+.ringtxt{position:relative}.ringtxt b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hd);font-size:30px}
+.legend{display:grid;gap:8px;font-size:14px;color:var(--mute)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:150px}
+.chart div{flex:1;text-align:center;font-size:12px;color:var(--mute);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.chart em{display:block;background:var(--lilac);border-radius:12px 12px 6px 6px;transform-origin:bottom;animation:grow .9s ease both;transition:background .2s}
+.chart div:hover em,.chart .today em{background:var(--violet)}
+@keyframes grow{from{transform:scaleY(0)}}
+.sec{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin:44px 0 16px}
+.sec h2{font-family:var(--hd);font-size:clamp(30px,4vw,48px);margin:0;letter-spacing:-.02em;line-height:1}
+.tools{display:grid;gap:12px;margin-bottom:20px}
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--grey);border-radius:99px;padding:4px 18px;color:var(--mute)}
+.search input{flex:1;border:0;background:none;padding:10px 0;outline:0;color:var(--ink);min-width:0}
+.search:focus-within{border-color:var(--violet)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:8px 16px;border-radius:99px;background:var(--pale);border:1px solid var(--grey);font-weight:500;font-size:14px;transition:background .2s}
+.chip:hover{background:var(--lav)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.task{grid-column:span 3;background:var(--card);border:1px solid var(--grey);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:10px;min-height:190px;transition:transform .25s,box-shadow .25s;position:relative}
+.task:nth-child(4n+1){grid-column:span 4;border-radius:28px 28px 28px 70px;background:var(--pale)}
+.task:nth-child(4n+2){grid-column:span 2}
+.task:nth-child(4n+3){grid-column:span 2;border-radius:70px 28px 28px 28px}
+.task:nth-child(4n){grid-column:span 4}
+.task:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 14px 30px rgba(41,38,49,.09)}
+.task h3{font-family:var(--hd);font-size:22px;line-height:1.15;margin:4px 0 0;letter-spacing:-.01em}
+.task p{margin:0;color:var(--mute);font-size:14px}
+.task.done h3{text-decoration:line-through;text-decoration-thickness:2px;opacity:.55}
+.row{display:flex;align-items:center;gap:10px}
+.cat{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--violet)}
+.cat .ib{width:30px;height:30px;border-radius:10px;background:var(--lav);display:grid;place-items:center}
+.cat .i{width:16px;height:16px}
+.pill{margin-left:auto;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--lilac)}
+.done .pill{background:var(--violet);color:var(--onv)}
+.acts{margin-top:auto;display:flex;align-items:center;gap:6px}
+.ck{width:40px;height:40px;border-radius:50%;border:2px solid var(--violet);display:grid;place-items:center;color:transparent;transition:background .2s,transform .2s}
+.ck:hover{transform:scale(1.1)}.done .ck{background:var(--violet);color:var(--onv)}
+.ico{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--mute);transition:background .2s,color .2s}
+.ico:hover{background:var(--lav);color:var(--ink)}
+@keyframes pop{0%{box-shadow:0 0 0 0 rgba(119,97,168,.55)}100%{box-shadow:0 0 0 26px rgba(119,97,168,0)}}
+.flash{animation:pop .7s ease-out}.flash .ck{animation:bounce .5s}
+@keyframes bounce{40%{transform:scale(1.35)}}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;background:var(--pale);border-radius:36px;border:1px dashed var(--lilac)}
+.empty svg{width:200px;max-width:70%}.empty h3{font-family:var(--hd);font-size:26px;margin:8px 0}.empty p{color:var(--mute);margin:0 0 16px}
+dialog{border:1px solid var(--grey);border-radius:28px;padding:28px;width:min(480px,92vw);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(41,38,49,.3)}
+dialog::backdrop{background:rgba(41,38,49,.45);backdrop-filter:blur(3px)}
+dialog[open]{animation:rise .3s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}}
+dialog h2{font-family:var(--hd);margin:0 0 16px;font-size:28px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px}
+.f{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--grey);background:var(--bg)}
+.f:focus{outline:0;border-color:var(--violet)}
+.err{color:#9a4a3a;font-size:13px;min-height:20px;margin:8px 0 0}
+.mact{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.btn.danger{background:var(--ink);color:var(--bg)}
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rep div{background:var(--pale);border-radius:16px;padding:12px 14px}.rep b{display:block;font-family:var(--hd);font-size:26px}
+.rep ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:14px}
+@media (max-width:980px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--grey);padding:16px}
+aside h4{display:none}.logo{margin:0 auto 0 0}.nav{width:auto;padding:8px 12px}.side-foot{margin:0;display:flex}
+.hero{grid-template-columns:1fr}.hero svg.art{max-width:340px;margin:auto}.stats{grid-template-columns:1fr 1fr}.panels{grid-template-columns:1fr}
+.grid{grid-template-columns:1fr}.task,.task:nth-child(n){grid-column:auto}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-study" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20M9 8h6"/></symbol>
+<symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+<symbol id="i-personal" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-health" viewBox="0 0 24 24"><path d="M12 21C7 17 3 13.5 3 9.5A4.5 4.5 0 0 1 12 8a4.5 4.5 0 0 1 9 1.5C21 13.5 17 17 12 21zM7 11h3l1.5-2.5L13 13l1-2h3"/></symbol>
+<symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+<symbol id="i-pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-done" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></symbol>
+<symbol id="i-rate" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+<symbol id="i-del" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+</defs></svg>
+
+<div class="app">
+<aside>
+  <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#7761A8"/><path d="M11 21l6 6 12-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Daily Canvas</div>
+  <h4>Overview</h4>
+  <div id="navMain"></div>
+  <h4>Categories</h4>
+  <div id="navCat"></div>
+  <div class="side-foot">
+    <button class="btn" data-act="add"><svg class="i"><use href="#i-plus"/></svg>Add New Task</button>
+    <button class="btn ghost" data-act="report"><svg class="i"><use href="#i-report"/></svg>Progress report</button>
+    <button class="btn ghost" data-act="theme"><svg class="i"><use href="#i-moon"/></svg>Theme</button>
+  </div>
+</aside>
+
+<main>
+  <section class="hero">
+    <div>
+      <small id="today"></small>
+      <h1 id="greet">Good morning.</h1>
+      <p>Small, finished things add up. Pick one task, close it, and let the day take shape around it.</p>
+      <button class="btn" data-act="add"><svg class="i"><use href="#i-plus"/></svg>Add New Task</button>
+    </div>
+    <svg class="art" viewBox="0 0 320 300" aria-hidden="true">
+      <circle cx="170" cy="150" r="118" fill="#DCD0F3"/>
+      <path d="M70 280V160a90 90 0 0 1 180 0v120z" fill="#F3EFFB" stroke="#7761A8" stroke-width="2"/>
+      <rect x="104" y="112" width="112" height="120" rx="16" fill="#FAF9FC" stroke="#292631" stroke-width="2"/>
+      <g fill="none" stroke="#7761A8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M122 144l7 7 13-14"/><path d="M122 180l7 7 13-14"/></g>
+      <g stroke="#292631" stroke-width="3" stroke-linecap="round"><path d="M152 144h46"/><path d="M152 180h34"/><path d="M122 214h60" opacity=".35"/></g>
+      <g class="fl"><circle cx="48" cy="70" r="14" fill="#7761A8"/></g>
+      <g class="fl fl2"><path d="M262 54l9 18 19 3-14 14 4 19-18-10-18 10 4-19-14-14 19-3z" fill="#E9E2F8" stroke="#7761A8" stroke-width="2"/></g>
+      <g class="fl fl3"><rect x="256" y="196" width="34" height="34" rx="11" fill="#DCD0F3" stroke="#292631" stroke-width="2" transform="rotate(14 273 213)"/></g>
+    </svg>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <section class="panels">
+    <div class="panel"><h3>Completion</h3>
+      <div class="ringwrap">
+        <div class="ringtxt"><svg class="ring" viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="50"/><circle class="pg" id="pg" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg><b id="ringPct">0%</b></div>
+        <div class="legend" id="legend"></div>
+      </div>
+    </div>
+    <div class="panel"><h3>Weekly productivity</h3><div class="chart" id="chart" role="img" aria-label="Tasks completed per weekday"></div></div>
+  </section>
+
+  <div class="sec"><h2>Your tasks</h2><button class="btn" data-act="add"><svg class="i"><use href="#i-plus"/></svg>Add New Task</button></div>
+  <div class="tools">
+    <label class="search" style="margin:0"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search by task title or ID" aria-label="Search tasks"></label>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+</div>
+
+<dialog id="dlg"></dialog>
+
+<script>
+const USER = "Student";
+const CATS = ["Study","Work","Personal","Health"];
+const ICON = {Study:"study",Work:"work",Personal:"personal",Health:"health"};
+let nextId = 10;
+let tasks = [
+ {id:1,title:"Revise Python loops",desc:"Practise for and while examples before the quiz.",cat:"Study",status:"Pending"},
+ {id:2,title:"Finish assignment report",desc:"Write the README sections and test table.",cat:"Study",status:"Completed"},
+ {id:3,title:"Send weekly update",desc:"Share progress with the team by Friday.",cat:"Work",status:"Pending"},
+ {id:4,title:"Review pull request",desc:"Check the validation changes.",cat:"Work",status:"Completed"},
+ {id:5,title:"Book dentist visit",desc:"Call the clinic for a morning slot.",cat:"Personal",status:"Pending"},
+ {id:6,title:"Plan weekend trip",desc:"Pick a route and pack light.",cat:"Personal",status:"Pending"},
+ {id:7,title:"Morning walk, 30 minutes",desc:"Before breakfast, no phone.",cat:"Health",status:"Completed"},
+ {id:8,title:"Drink two litres of water",desc:"Keep a bottle on the desk.",cat:"Health",status:"Pending"},
+ {id:9,title:"Back up project files",desc:"Push the final code to GitHub.",cat:"Study",status:"Completed"}
+];
+const S = {status:"all",cat:"all",q:""};
+let flash = null;
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+const cnt = f => tasks.filter(f).length;
+
+function head(){
+  const d = new Date(), h = d.getHours();
+  $("#greet").textContent = (h < 12 ? "Good morning, " : h < 18 ? "Good afternoon, " : "Good evening, ") + USER + ".";
+  $("#today").textContent = d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function render(){
+  const total = tasks.length, done = cnt(t => t.status==="Completed"), pend = total-done;
+  const pct = total ? Math.round(done/total*1000)/10 : 0;
+  const nav = (id,label,icon,n,on,attr) => `<button class="nav ${on?"on":""}" ${attr}>${ic(icon)}${label}<b>${n}</b></button>`;
+  $("#navMain").innerHTML =
+    nav("all","All Tasks","all",total,S.status==="all"&&S.cat==="all",'data-st="all" data-ct="all"') +
+    nav("p","Pending Tasks","pending",pend,S.status==="Pending"&&S.cat==="all",'data-st="Pending" data-ct="all"') +
+    nav("c","Completed Tasks","done",done,S.status==="Completed"&&S.cat==="all",'data-st="Completed" data-ct="all"');
+  $("#navCat").innerHTML = CATS.map(c => nav(c,c,ICON[c],cnt(t=>t.cat===c),S.cat===c,`data-ct="${c}"`)).join("");
+  $("#stats").innerHTML = [
+    ["all","Total tasks",total,""],["done","Completed",done,""],["pending","Pending",pend,""],["rate","Completion rate",pct+"%","rate"]
+  ].map(s => `<div class="stat ${s[3]}"><div class="ib">${ic(s[0])}</div><strong>${s[2]}</strong><span>${s[1]}</span></div>`).join("");
+  $("#pg").style.strokeDashoffset = 314.16*(1-(total?done/total:0));
+  $("#ringPct").textContent = Math.round(pct)+"%";
+  $("#legend").innerHTML = `<div><i style="background:var(--violet)"></i>Completed: ${done}</div><div><i style="background:var(--lav);border:1px solid var(--lilac)"></i>Pending: ${pend}</div>` +
+    CATS.map(c => `<div>${c}: ${cnt(t=>t.cat===c)}</div>`).join("");
+  $("#chips").innerHTML = ["all","Pending","Completed"].map(s => `<button class="chip ${S.status===s?"on":""}" data-st="${s}">${s==="all"?"All":s}</button>`).join("") +
+    `<span style="width:1px;background:var(--grey);margin:0 4px"></span>` +
+    ["all",...CATS].map(c => `<button class="chip ${S.cat===c?"on":""}" data-ct="${c}">${c==="all"?"Any category":c}</button>`).join("");
+  const q = S.q.trim().toLowerCase();
+  const list = tasks.filter(t => (S.status==="all"||t.status===S.status) && (S.cat==="all"||t.cat===S.cat) &&
+    (!q || t.title.toLowerCase().includes(q) || String(t.id)===q));
+  $("#grid").innerHTML = list.length ? list.map(t => `
+   <article class="task ${t.status==="Completed"?"done":""}" data-id="${t.id}">
+    <div class="row"><span class="cat"><span class="ib">${ic(ICON[t.cat])}</span>${t.cat}</span><span class="pill">${t.status}</span></div>
+    <h3>${esc(t.title)}</h3><p>${esc(t.desc)}</p>
+    <div class="acts">
+      <button class="ck" data-act="toggle" aria-label="${t.status==="Completed"?"Mark as pending":"Mark as completed"}">${ic("check")}</button>
+      <span style="color:var(--mute);font-size:13px;margin-left:4px">ID ${t.id}</span>
+      <span style="flex:1"></span>
+      <button class="ico" data-act="edit" aria-label="Edit task">${ic("edit")}</button>
+      <button class="ico" data-act="del" aria-label="Delete task">${ic("del")}</button>
+    </div></article>`).join("") : `
+   <div class="empty"><svg viewBox="0 0 220 150" aria-hidden="true"><circle cx="110" cy="78" r="62" fill="#DCD0F3"/><rect x="72" y="34" width="76" height="92" rx="12" fill="#FAF9FC" stroke="#292631" stroke-width="2"/><rect x="94" y="26" width="32" height="14" rx="6" fill="#7761A8"/><path d="M88 66h44M88 84h30M88 102h38" stroke="#7761A8" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M168 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#7761A8"/><circle cx="46" cy="52" r="6" fill="#E9E2F8" stroke="#7761A8" stroke-width="2"/></svg>
+   <h3>${tasks.length ? "No tasks match" : "A clean canvas"}</h3><p>${tasks.length ? "Try another search or filter." : "Add your first task to get started."}</p><button class="btn" data-act="add">${ic("plus")}Add New Task</button></div>`;
+  if (flash){ const el = document.querySelector(`[data-id="${flash}"]`); if (el) el.classList.add("flash"); flash = null; }
+}
+function chart(){
+  const d = [["Mon",3],["Tue",5],["Wed",2],["Thu",6],["Fri",4],["Sat",1],["Sun",3]], max = 6, ti = (new Date().getDay()+6)%7;
+  $("#chart").innerHTML = d.map((x,i) => `<div class="${i===ti?"today":""}" title="${x[0]}: ${x[1]} completed"><em style="height:${x[1]/max*100}%;animation-delay:${i*.07}s"></em>${x[0]}</div>`).join("");
+}
+function openDlg(html){ $("#dlg").innerHTML = html; if (!$("#dlg").open) $("#dlg").showModal(); }
+function form(t){
+  const e = !!t; t = t || {title:"",desc:"",cat:"Study",status:"Pending"};
+  openDlg(`<form id="tf" novalidate><h2>${e?"Edit task":"Add a new task"}</h2>
+   <label for="ft">Task title</label><input class="f" id="ft" value="${esc(t.title)}" maxlength="80" autocomplete="off">
+   <label for="fd">Description</label><textarea class="f" id="fd" rows="3" maxlength="200">${esc(t.desc)}</textarea>
+   <label for="fc">Category</label><select class="f" id="fc">${CATS.map(c=>`<option ${c===t.cat?"selected":""}>${c}</option>`).join("")}</select>
+   <label for="fs">Status</label><select class="f" id="fs">${["Pending","Completed"].map(c=>`<option ${c===t.status?"selected":""}>${c}</option>`).join("")}</select>
+   <p class="err" id="err" role="alert"></p>
+   <div class="mact"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn" type="submit">${e?"Save changes":"Add task"}</button></div></form>`);
+  $("#tf").onsubmit = ev => {
+    ev.preventDefault();
+    const title = $("#ft").value.trim(), desc = $("#fd").value.trim();
+    if (!title) return $("#err").textContent = "Task title cannot be empty.";
+    if (!desc) return $("#err").textContent = "Task description cannot be empty.";
+    const data = {title, desc, cat:$("#fc").value, status:$("#fs").value};
+    if (e) Object.assign(t, data); else { t = {id:nextId++, ...data}; tasks.push(t); }
+    flash = t.id; $("#dlg").close(); render();
+  };
+  setTimeout(() => $("#ft").focus(), 30);
+}
+function report(){
+  const total = tasks.length, done = tasks.filter(t=>t.status==="Completed"), pend = tasks.filter(t=>t.status==="Pending");
+  const pct = total ? (done.length/total*100).toFixed(1) : "0.0";
+  const li = a => a.length ? `<ul>${a.map(t=>`<li>${esc(t.title)} (${t.cat})</li>`).join("")}</ul>` : `<ul><li>None</li></ul>`;
+  openDlg(`<h2>Progress report</h2><div class="rep">
+   <div><b>${total}</b>Total tasks</div><div><b>${pct}%</b>Completion rate</div>
+   <div><b>${done.length}</b>Completed</div><div><b>${pend.length}</b>Pending</div></div>
+   <p style="margin:14px 0 4px;font-weight:700">Tasks in each category</p>
+   <p style="margin:0;color:var(--mute)">${CATS.map(c=>`${c}: ${tasks.filter(t=>t.cat===c).length}`).join(" · ")}</p>
+   <p style="margin:14px 0 0;font-weight:700">Pending tasks</p>${li(pend)}
+   <p style="margin:10px 0 0;font-weight:700">Completed tasks</p>${li(done)}
+   <div class="mact"><button class="btn" data-act="close">Close</button></div>`);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.st !== undefined || b.dataset.ct !== undefined){
+    if (b.dataset.st !== undefined) S.status = b.dataset.st;
+    if (b.dataset.ct !== undefined) S.cat = b.dataset.ct;
+    render(); return;
+  }
+  const card = b.closest(".task"), t = card && tasks.find(x => x.id === +card.dataset.id), a = b.dataset.act;
+  if (a==="add") form();
+  else if (a==="report") report();
+  else if (a==="close") $("#dlg").close();
+  else if (a==="theme"){ const r = document.documentElement, dark = r.dataset.theme==="dark" || (!r.dataset.theme && matchMedia("(prefers-color-scheme:dark)").matches); r.dataset.theme = dark ? "light" : "dark"; }
+  else if (a==="toggle" && t){ t.status = t.status==="Completed" ? "Pending" : "Completed"; flash = t.id; render(); }
+  else if (a==="edit" && t) form(t);
+  else if (a==="del" && t){
+    openDlg(`<h2>Delete this task?</h2><p style="color:var(--mute)">“${esc(t.title)}” (ID ${t.id}) will be removed. This can’t be undone.</p>
+     <div class="mact"><button class="btn ghost" data-act="close">Keep it</button><button class="btn danger" id="yes">Delete task</button></div>`);
+    $("#yes").onclick = () => { tasks.splice(tasks.indexOf(t),1); $("#dlg").close(); render(); };
+  }
+});
+$("#q").addEventListener("input", e => { S.q = e.target.value; render(); });
+head(); chart(); render();
+setTimeout(render, 80);
+</script>
+</body>
+</html>
