@@ -1,5 +1,9 @@
 ![Project Studio: CLI Task Manager banner](banner.svg)
 
+<p align="center">
+  <a href="https://htmlpreview.github.io/?https://github.com/<your-github-username>/python-cli-task-manager/blob/main/web-preview/index.html"><img src="assets/preview-button.svg" alt="Open Web UI Preview" width="340"></a>
+</p>
+
 # Project Studio: CLI Task Manager
 
 ## 1. Project Title and Overview
@@ -22,10 +26,13 @@ python-cli-task-manager/
 ├── task_summary_analyzer.py
 ├── README.md
 ├── banner.svg                (animated banner)
-└── assets/
-    ├── program1-demo.svg     (animated demo of Program 1)
-    ├── program2-demo.svg     (animated demo of Program 2)
-    └── test-results.svg      (animated test summary)
+├── assets/
+│   ├── program1-demo.svg     (animated demo of Program 1)
+│   ├── program2-demo.svg     (animated demo of Program 2)
+│   ├── test-results.svg      (animated test summary)
+│   └── preview-button.svg    (button shown under the banner)
+└── web-preview/
+    └── index.html            (optional Web UI preview, open in a browser)
 ```
 
 ### Animated overview
@@ -35,6 +42,14 @@ python-cli-task-manager/
 ![Program 2 demo](assets/program2-demo.svg)
 
 ![Test results](assets/test-results.svg)
+
+### Web UI Preview (optional extra)
+
+`web-preview/index.html` is a visual **preview** of how the same task manager could look as a web app (the "Daily Canvas" dashboard). It is a design showcase only; the graded programs are still the two Python files above.
+
+- **Open online:** click the **Open Web UI Preview** button at the top of this README.
+- **Open locally:** download the repository and double-click `web-preview/index.html` (no installation needed).
+- **What it shows:** add, view, search, update status, delete, filter by category (Study, Work, Personal, Health) and a progress report, using sample data. Changes live only in the browser page.
 
 ## 2. Description of Both Programs
 
