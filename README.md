@@ -1,7 +1,7 @@
 ![Project Studio: CLI Task Manager banner](banner.svg)
 
 <p align="center">
-  <a href="https://htmlpreview.github.io/?https://github.com/<your-github-username>/python-cli-task-manager/blob/main/web-preview/index.html"><img src="assets/preview-button.svg" alt="Open Web UI Preview" width="340"></a>
+  <a href="https://syedaaroojfatimarizvi.github.io/python-cli-task-manager/web-preview/"><img src="https://img.shields.io/badge/Open%20Web%20UI%20Preview-7761A8?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Open Web UI Preview" height="44"></a>
 </p>
 
 # Project Studio: CLI Task Manager
@@ -47,7 +47,7 @@ python-cli-task-manager/
 
 `web-preview/index.html` is a visual **preview** of how the same task manager could look as a web app (the "Daily Canvas" dashboard). It is a design showcase only; the graded programs are still the two Python files above.
 
-- **Open online:** click the **Open Web UI Preview** button at the top of this README.
+- **Open online:** click the **Open Web UI Preview** button at the top of this README (served by GitHub Pages: `https://syedaaroojfatimarizvi.github.io/python-cli-task-manager/web-preview/`).
 - **Open locally:** download the repository and double-click `web-preview/index.html` (no installation needed).
 - **What it shows:** add, view, search, update status, delete, filter by category (Study, Work, Personal, Health) and a progress report, using sample data. Changes live only in the browser page.
 
@@ -107,7 +107,7 @@ A separate program that **collects its own data** and does not use or import any
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-github-username>/python-cli-task-manager.git
+git clone https://github.com/syedaaroojfatimarizvi/python-cli-task-manager.git
 cd python-cli-task-manager
 
 # 2. Run Program 1: CLI Task Manager
@@ -368,7 +368,7 @@ Test types: *Valid* = normal use, *Invalid* = wrong input that must be rejected,
 
 | Field | Details |
 |-------|---------|
-| Name | `Syeda Arooj Fatima Rizvi` |
-| GitHub Username | `https://github.com/syedaaroojfatimarizvi` |
-| GitHub Repository URL | `https://github.com/syedaaroojfatimarizvi/python-cli-task-manager` |
-| Email Address | `aroojrizvidev@gmail.com` |
+| Name | Syeda Arooj Fatima Rizvi |
+| GitHub Username | syedaaroojfatimarizvi |
+| GitHub Repository URL | https://github.com/syedaaroojfatimarizvi/python-cli-task-manager |
+| Email Address | aroojrizvidev@gmail.com |
