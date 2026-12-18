@@ -355,5 +355,5 @@ Test types: *Valid* = normal use, *Invalid* = wrong input that must be rejected,
 |-------|---------|
 | Name | `Syeda Arooj Fatima Rizvi` |
 | GitHub Username | `https://github.com/syedaaroojfatimarizvi` |
-| GitHub Repository URL | `https://github.com/<your-github-username>/python-cli-task-manager` |
+| GitHub Repository URL | `https://github.com/syedaaroojfatimarizvi/python-cli-task-manager` |
 | Email Address | `aroojrizvidev@gmail.com` |
